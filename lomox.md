@@ -1,0 +1,23 @@
+
+
+本框架基于qtwebkit，用于跨平台桌面web ui，轻松在web实现桌面程序。
+
+只要你懂得html js css 构建一个简单的桌面程序不再是一件难事。
+
+异形窗体几行代码解决。不用为了一些图像的专业知识而纠结。搞个窗口那有那么麻烦。
+
+
+demo：http://www.lomox.org/Web/demo.aspx
+
+旧版demo集合介绍和下载：http://kan.weibo.com/con/3520591517354297?_from=title
+
+编辑器：http://www.lomox.org/Web/LomoXUIMaker.aspx
+
+
+下载地址：
+
+http://yunpan.cn/QEveNABWDzaHL
+
+QQ群： 41830909
+
+常用svn 在svnchina.com
