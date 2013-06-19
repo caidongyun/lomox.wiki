@@ -1,3 +1,6 @@
+
+
+![lomxodemo](http://ww1.sinaimg.cn/mw600/815aeb5ajw1dzl3fz3ffrj.jpg)
 The framework is based on qtwebkit, for cross-platform desktop web ui, easy to implement in web desktop.
 
 Html js css as long as you know how to build a simple desktop program is no longer a difficult task.
