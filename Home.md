@@ -6,7 +6,7 @@ v0.5.0.3
 
 [cfg]
 
-url=http://demos.telerik.com/kendo-ui/web/grid/index.html
+url=http://www.lomox.org
 
 title=https://github.com/caidongyun/lomox|config.ini配置
 
