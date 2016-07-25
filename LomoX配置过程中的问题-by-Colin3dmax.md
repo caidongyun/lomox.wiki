@@ -1,1 +1,1 @@
-[LomoX配置过程中的问题 by Colin3dmax](https://www.evernote.com/shard/s214/sh/2ec74372-67d1-485b-9d3e-4d453bf7ae63/1891528c770252d6)
+link click ： [LomoX配置过程中的问题 by Colin3dmax](https://www.evernote.com/shard/s214/sh/2ec74372-67d1-485b-9d3e-4d453bf7ae63/1891528c770252d6)
