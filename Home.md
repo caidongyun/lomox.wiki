@@ -68,3 +68,4 @@ LomoX全局根对象:
 
 封装例子
 ======================
+[wiki/js-api](https://github.com/caidongyun/lomox/wiki/js-api)
