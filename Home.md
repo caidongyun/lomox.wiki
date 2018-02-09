@@ -68,3 +68,7 @@ LomoX全局根对象:
 封装例子
 ======================
 [wiki/js-api](https://github.com/caidongyun/lomox/wiki/js-api)
+
+配套工具
+========================
+[工具相关](https://github.com/caidongyun/lomox/tree/master/tool)
