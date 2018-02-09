@@ -1,0 +1,467 @@
+Welcome to the lomox wiki!
+
+
+
+配置config.ini
+=============================
+
+[cfg]
+
+url=http://www.lomox.org
+
+title=https://github.com/caidongyun/lomox|config.ini配置
+
+mainframe=1
+
+maintop=1
+
+childframe=1
+
+
+
+url配置启动页面，本地或者服务器，如果没有这个配置，则按照默认的启动本地的一些默认启动页面。
+
+titel 如果有边框，显示caption
+
+mainframe 启动 第一个窗口 是否有边框1为有，0为没
+
+maintop 窗口是否置顶
+
+childframe 子窗口是否有 边框
+
+
+
+
+操作对象
+================================================================================
+
+
+LxDialog 当前窗口对象
+
+LxDialog. 当前窗口操作
+
+LxDialog API控制实例包装库（几百年前的库，终于找到了 by 曹良 超朋） http://pan.baidu.com/s/1qWJXnxM
+
+
+
+LomoX全局根对象:
+
+  LomoX.libs
+
+  LomoX.dialogs
+
+  LomoX.file
+
+  LomoX.dir
+
+  LomoX.appPath
+
+  LomoX.args
+
+  LomoX.version
+
+  LomoX.net
+
+  LomoX.res
+
+
+
+封装例子
+======================
+
+bq. /*!
+bq. 	LxExt.Dialog
+bq. 	对话框类
+bq. */
+bq. LxExt.Dialog = function(){};
+bq. LxExt.Dialog.canDragBorder=false;//窗体边框是否可以拖拽
+
+bq. //设置窗口初始大小
+bq. LxExt.Dialog.initWndWH = function(width,height){
+bq. 	LxDialog.setDialogWH(width,height);
+bq. 	LxDialog.width = width;
+bq. 	LxDialog.height = height;
+bq. };
+bq. //设置边框是否可以拖动
+bq. LxExt.Dialog.setBorderDrag= function( drag ){
+bq. 	if(drag!=undefined){
+bq. 		LxExt.Dialog.canDragBorder=drag;
+bq. 	}
+bq. 	return LxExt.Dialog.canDragBorder;
+bq. };
+bq. //标题栏的的可拖着区域
+bq. //obj设置拖动区域的对象
+bq. LxExt.Dialog.dragRegion = function( obj ){
+bq. 	//解决LxDialog.move();的Bug，替换LxDialog.move();
+bq. 	function Point( x,y){
+bq. 		this.x=x;
+bq. 		this.y=y;
+bq. 	}
+bq. 	var oldPoint=new Point(0,0);
+bq. 	var currPoint=new Point(0,0);
+bq. 	var topleftPoint=new Point(0,0);
+bq. 	var canMoveWindow=false;
+bq. 	function getWindowPos(){
+bq. 		topleftPoint.x=LxDialog.getTopLeftX();
+bq. 		topleftPoint.y=LxDialog.getTopLeftY();
+bq. 	}
+bq. 	obj.bind("mousedown",function(e){
+bq. 		oldPoint.x=e.pageX;
+bq. 		oldPoint.y=e.pageY;
+bq. 		getWindowPos();
+bq. 		canMoveWindow=true;
+bq. 		if(window.captureEvents){
+bq. 			window.captureEvents(Event.MOUSEMOVE|Event.MOUSEUP);  
+bq. 		}
+bq. 		else{ 
+bq. 			obj.setCapture(); 
+bq. 		}
+bq. 	});
+bq. 	$(document).bind("mousemove",function(e){
+bq. 		if(canMoveWindow){
+bq. 			currPoint.x=e.pageX;
+bq. 			currPoint.y=e.pageY;
+bq. 			LxDialog.move( topleftPoint.x+currPoint.x-oldPoint.x, topleftPoint.y+currPoint.y-oldPoint.y);
+bq. 			getWindowPos();
+bq. 		}
+bq. 	})
+bq. 	$(document).bind("mouseup",function(){
+bq. 		canMoveWindow=false;
+bq. 		if(window.captureEvents)window.releaseEvents(Event.MOUSEMOVE|Event.MOUSEUP);  
+bq. 		else obj.releaseCapture();  
+bq. 	});
+bq. };
+
+bq. //移动窗口至x,y坐标处
+bq. LxExt.Dialog.moveWnd = function(x,y){
+bq. 	LxDialog.move(x,y);
+bq. };
+
+bq. //最大化窗口
+bq. LxExt.Dialog.showMaximized = function(){
+bq. 	LxDialog.showMaximized();
+bq. };
+
+bq. //最小化窗口
+bq. LxExt.Dialog.showMinimized = function(){
+bq. 	LxDialog.showMinimized();
+bq. };
+
+bq. //关闭当前窗口
+bq. LxExt.Dialog.closeWnd = function(){
+bq. 	LxDialog.close();
+bq. };
+
+bq. //显示窗口
+bq. LxExt.Dialog.showNormal = function(){
+bq. 	LxDialog.showNormal();
+bq. };
+
+bq. //当前窗口是否最小化
+bq. LxExt.Dialog.isMinimized = function(){
+bq. 	return LxDialog.isMinimized();
+bq. };
+
+bq. //当前窗口是否最大化
+bq. LxExt.Dialog.isMaximized = function(){
+bq. 	return LxDialog.isMaximized();
+bq. };
+
+bq. //当前窗口是否全屏
+bq. LxExt.Dialog.isMaximized = function(){
+bq. 	return LxDialog.isMaximized();
+bq. };
+
+bq. //取得当前窗口限制的最小宽度
+bq. LxExt.Dialog.getMinWidth = function(){
+bq. 	return LxDialog.minimumWidth();
+bq. };
+
+bq. //取得当前窗口限制的最大宽度
+bq. LxExt.Dialog.getMaxWidth = function(){
+bq. 	return LxDialog.maximumWidth();
+bq. };
+
+bq. //取得当前窗口限制的最小高度
+bq. LxExt.Dialog.getMinHeight = function(){
+bq. 	return LxDialog.minimumHeight();
+bq. };
+
+bq. //取得当前窗口限制的最大高度
+bq. LxExt.Dialog.getMaxHeight = function(){
+bq. 	return LxDialog.maximumHeight();
+bq. };
+
+bq. //限制当前窗口最小宽度和最小高度
+bq. LxExt.Dialog.setMinimumSize = function(w,h){
+bq. 	LxDialog.setMinimumSize(w,h);
+bq. };
+
+bq. //限制当前窗口最大宽度和最大高度
+bq. LxExt.Dialog.setMaximumSize = function(w,h){
+bq. 	LxDialog.setMaximumSize(w,h);
+bq. };
+
+bq. //限制当前窗口最小宽度
+bq. LxExt.Dialog.setMinimumWidth = function(w){
+bq. 	LxDialog.setMinimumWidth(w);
+bq. };
+
+bq. //限制当前窗口最小高度
+bq. LxExt.Dialog.setMinimumHeight= function(h){
+bq. 	LxDialog.setMinimumWidth(h);
+bq. };
+
+bq. //限制当前窗口最大宽度和最大高度
+bq. LxExt.Dialog.setMaximumSize = function(h){
+bq. 	LxDialog.setMaximumSize(w,h);
+bq. };
+
+bq. //限制当前窗口最大宽度
+bq. LxExt.Dialog.setMaximumWidth = function(w){
+bq. 	LxDialog.setMaximumWidth(w);
+bq. };
+
+bq. //限制当前窗口最大高度
+bq. LxExt.Dialog.setMaximumHeight = function(h){
+bq. 	LxDialog.setMaximumHeight(h);
+bq. };
+
+bq. //屏幕宽
+bq. LxExt.Dialog.getScreenWidth = function(){
+bq. 	return window.screen.width;
+bq. };
+
+bq. //屏幕高
+bq. LxExt.Dialog.getScreenHeight = function(){
+bq. 	return window.screen.height;
+bq. };
+
+bq. //窗口屏幕居中
+bq. LxExt.Dialog.centerWnd = function(){
+bq. 	LxExt.Dialog.moveWnd((LxExt.Dialog.getScreenWidth - LxExt.Dialog.width)/2,(LxExt.Dialog.getScreenHeight - LxExt.Dialog.height)/2);
+bq. };
+
+bq. //显示窗口
+bq. LxExt.Dialog.showWnd = function(){
+bq. 	LxDialog.show();
+bq. };
+
+bq. //隐藏窗口
+bq. LxExt.Dialog.hideWnd = function(){
+bq. 	//
+bq. };
+
+bq. //重新加载UI资源
+bq. LxExt.Dialog.Reload = function(){
+bq. 	LxDialog.reload();
+bq. };
+bq. //默认浏览器打开网址
+bq. LxExt.Dialog.openURL = function(addr){
+bq. 	LxDialog.openUrl(addr);
+bq. };
+bq. //启动程序
+bq. LxExt.Dialog.exec = function(exeName){
+bq. 	LxDialog.openUrl(exeName);
+bq. };
+
+bq. LxExt.Dialog.updateClientSize = function( objClient,offset ){
+bq. 	objClient.height( document.documentElement.clientHeight - objClient.position().top - offset );
+bq. } 
+
+bq. /*
+bq.  功能:默认对最外层Div实现边框拖拽功能
+bq.   param:obj  		添加拖拽功能的对象
+bq.   pargm:int size	拖动感应区域 默认5 px;
+bq. */
+bq. LxExt.Dialog.borderDrag=function(objBody,obj,size){
+bq. 	var size= typeof(size)=="undefined"?10:size;
+bq. 	var canMoveWindow =false;
+bq. 	function Point(x,y){
+bq. 		this.x=x;
+bq. 		this.y=y;
+bq. 	}
+bq. 	function isMouseInBorder( obj,point ){
+bq. 		var offset=obj.offset();
+bq. 		if(point.x<=offset.left+size && point.y<=offset.top+size ){
+bq. 				//左上角
+bq. 				return true;
+bq. 			}else if(point.x>=offset.left && point.x>offset.left+size && point.x<= obj.outerWidth(true)+offset.left-size && point.y<=offset.top+size){
+bq. 				//上边
+bq. 				return true;
+bq. 			}else if(point.x>=offset.left && point.x>obj.outerWidth(true)+offset.left-size && point.x<= obj.outerWidth(true)+offset.left && point.y<=offset.top+size ){
+bq. 				//右上角
+bq. 				return true;
+bq. 			}else if(point.x>obj.outerWidth(true)+offset.left-size && point.x<= obj.outerWidth(true)+offset.left && point.y>offset.top+size && point.y<= obj.outerHeight(true)+offset.top - size ){
+bq. 				//右边
+bq. 				return true;
+bq. 			}else if(point.x>obj.outerWidth(true)+offset.left-size && point.x<= obj.outerWidth(true)+offset.left && point.y>obj.outerHeight(true)+offset.top-size && point.y<= obj.outerHeight(true)+offset.top ){
+bq. 				//右下角
+bq. 				return true;
+bq. 			}else if( point.x>offset.left+size && point.x<= obj.outerWidth(true)+offset.left-size && point.y>obj.outerHeight(true)+offset.top-size && point.y<= obj.outerHeight(true)+offset.top ){
+bq. 				//下角
+bq. 				return true;
+bq. 			}else if(point.x>=offset.left && point.x<=offset.left+size && point.y>obj.outerHeight(true)+offset.top-size && point.y<= obj.outerHeight(true)+offset.top ){
+bq. 				//左下角
+bq. 				return true;
+bq. 			}else if(point.x>=offset.left && point.x<=offset.left+size && point.y>offset.top+size && point.y<= obj.outerHeight(true)+offset.top ){
+bq. 				return true;
+bq. 			}
+bq. 			return false;
+bq. 	}
+bq. 	var oldPoint;
+bq. 	var pointFlag=-1;
+bq. 	var windowWidth=0;
+bq. 	var windowHeight=0;
+bq. 	//绑定边框拖动的事件
+bq. 	if(obj){
+bq. 		//鼠标按下
+bq. 		obj.bind("mousedown",function(e){
+bq. 			if(LxExt.Dialog.canDragBorder){
+bq. 				
+bq. 				oldPoint=new Point( e.pageX,e.pageY);
+bq. 				canMoveWindow = isMouseInBorder( obj,oldPoint );
+bq. 				windowWidth=document.documentElement.clientWidth;
+bq. 				windowHeight=document.documentElement.clientHeight;				
+bq. 			}
+bq. 			if(window.captureEvents){
+bq. 				window.captureEvents(Event.MOUSEMOVE|Event.MOUSEUP);  
+bq. 			}
+bq. 			else{ 
+bq. 				obj.setCapture(); 
+bq. 			}
+bq. 		});
+bq. 		//鼠标移动
+bq. 		$(document).bind("mousemove",function(e){
+bq. 			//如果启动边框拖动，改变窗体大小
+bq. 			if(LxExt.Dialog.canDragBorder){
+bq. 				//获取当前窗体坐标
+bq. 				var newPoint=new Point( e.pageX,e.pageY);
+bq. 				var offset = obj.offset();
+bq. 				
+bq. 				//设置鼠标在对应区域中的样式
+bq. 				//判断鼠标位置
+bq. 				if(!canMoveWindow){
+bq. 					if(newPoint.x<=offset.left+size && newPoint.y<=offset.top+size ){
+bq. 						//左上角
+bq. 						pointFlag=0;
+bq. 						obj.css("cursor","nw-resize");
+bq. 					}else if(newPoint.x>=offset.left && newPoint.x>offset.left+size && newPoint.x<= obj.outerWidth(true)+offset.left-size && newPoint.y<=offset.top+size){
+bq. 						//上边
+bq. 						pointFlag=1;
+bq. 						obj.css("cursor","n-resize");
+bq. 					}else if(newPoint.x>=offset.left && newPoint.x>obj.outerWidth(true)+offset.left-size && newPoint.x<= obj.outerWidth(true)+offset.left && newPoint.y<=offset.top+size ){
+bq. 						//右上角
+bq. 						pointFlag=2;
+bq. 						obj.css("cursor","ne-resize");
+bq. 					}else if(newPoint.x>obj.outerWidth(true)+offset.left-size && newPoint.x<= obj.outerWidth(true)+offset.left && newPoint.y>offset.top+size && newPoint.y<= obj.outerHeight(true)+offset.top - size ){
+bq. 						//右边
+bq. 						pointFlag=3;
+bq. 						obj.css("cursor","e-resize");
+bq. 					}else if(newPoint.x>obj.outerWidth(true)+offset.left-size && newPoint.x<= obj.outerWidth(true)+offset.left && newPoint.y>obj.outerHeight(true)+offset.top-size && newPoint.y<= obj.outerHeight(true)+offset.top ){
+bq. 						//右下角
+bq. 						pointFlag=4;
+bq. 						obj.css("cursor","se-resize");
+bq. 					}else if( newPoint.x>offset.left+size && newPoint.x<= obj.outerWidth(true)+offset.left-size && newPoint.y>obj.outerHeight(true)+offset.top-size && newPoint.y<= obj.outerHeight(true)+offset.top ){
+bq. 						//下角
+bq. 						pointFlag=5;
+bq. 						obj.css("cursor","s-resize");
+bq. 					}else if(newPoint.x>=offset.left && newPoint.x<=offset.left+size && newPoint.y>obj.outerHeight(true)+offset.top-size && newPoint.y<= obj.outerHeight(true)+offset.top ){
+bq. 						//左下角
+bq. 						pointFlag=6;
+bq. 						obj.css("cursor","sw-resize");
+bq. 					}else if(newPoint.x>=offset.left && newPoint.x<=offset.left+size && newPoint.y>offset.top+size && newPoint.y<= obj.outerHeight(true)+offset.top ){
+bq. 						//左边
+bq. 						pointFlag=7;
+bq. 						obj.css("cursor","w-resize");
+bq. 					}
+bq. 					else{
+bq. 						//恢复默认
+bq. 						obj.css("cursor","default");
+bq. 					}
+bq. 				}
+bq. 				//1.左上角，右下角图标
+bq. 				
+
+bq. 				//调整窗体大小
+bq. 				if(canMoveWindow){
+bq. 					//获取当前窗体大小
+bq. 					switch(pointFlag){
+bq. 						case 0:
+bq. 						//左上角
+bq. 							//设置TopLeft位置到当前
+bq. 							var offsetX=newPoint.x - oldPoint.x;
+bq. 							var offsetY=newPoint.y - oldPoint.y;
+bq. 							windowWidth=windowWidth- offsetX;
+bq. 							windowHeight=windowHeight - offsetY;
+bq. 							LxExt.Dialog.initWndWH(windowWidth ,windowHeight );
+bq. 							LxDialog.move(LxDialog.getTopLeftX()+offsetX,LxDialog.getTopLeftY()+offsetY);
+bq. 							break;
+bq. 						case 1:
+bq. 						//上边
+bq. 							var offsetX=newPoint.x - oldPoint.x;
+bq. 							var offsetY=newPoint.y - oldPoint.y;
+bq. 							windowHeight=windowHeight - offsetY;
+bq. 							LxExt.Dialog.initWndWH(windowWidth ,windowHeight );
+bq. 							LxDialog.move(LxDialog.getTopLeftX(),LxDialog.getTopLeftY()+offsetY);
+bq. 							break;
+bq. 						case 2:
+bq. 						//右上角
+bq. 							var offsetX=newPoint.x - oldPoint.x;
+bq. 							var offsetY=newPoint.y - oldPoint.y;
+bq. 							windowHeight=windowHeight - offsetY;
+bq. 							LxExt.Dialog.initWndWH(windowWidth + offsetX ,windowHeight );
+bq. 							LxDialog.move(LxDialog.getTopLeftX(),LxDialog.getTopLeftY()+offsetY);
+bq. 							break;
+bq. 						case 3:
+bq. 						//右边
+bq. 							LxExt.Dialog.initWndWH(windowWidth+ (newPoint.x - oldPoint.x) ,windowHeight );
+bq. 							break;
+bq. 						case 4:
+bq. 						//右下角
+bq. 							LxExt.Dialog.initWndWH(windowWidth+ (newPoint.x - oldPoint.x) ,windowHeight+ (newPoint.y - oldPoint.y) );
+bq. 							break;
+bq. 						case 5:
+bq. 						//下边
+bq. 							LxExt.Dialog.initWndWH(windowWidth,windowHeight+ (newPoint.y - oldPoint.y) );
+bq. 							break;
+bq. 						case 6:
+bq. 						//左下角
+bq. 							var offsetX=newPoint.x - oldPoint.x;
+bq. 							var offsetY=newPoint.y - oldPoint.y;
+bq. 							windowWidth=windowWidth- offsetX;
+bq. 							LxExt.Dialog.initWndWH(windowWidth ,windowHeight+offsetY );
+bq. 							LxDialog.move(LxDialog.getTopLeftX()+offsetX,LxDialog.getTopLeftY());
+bq. 							break;
+bq. 						case 7:
+bq. 						//左边
+bq. 							var offsetX=newPoint.x - oldPoint.x;
+bq. 							var offsetY=newPoint.y - oldPoint.y;
+bq. 							windowWidth=windowWidth- offsetX;
+bq. 							LxExt.Dialog.initWndWH(windowWidth ,windowHeight );
+bq. 							LxDialog.move(LxDialog.getTopLeftX()+offsetX,LxDialog.getTopLeftY());
+bq. 							break;
+bq. 						case -1:
+bq. 							break;
+bq. 					}
+bq. 					LxExt.Dialog.updateClientSize( objBody,12 );
+bq. 				}
+bq. 				
+bq. 			}
+bq. 		});
+bq. 		//鼠标抬起
+bq. 		$(document).bind("mouseup",function(){
+bq. 			if(LxExt.Dialog.canDragBorder){
+bq. 				canMoveWindow=false;
+bq. 				obj.css("cursor","default");
+bq. 				pointFlag=-1;
+bq. 			}
+bq. 			if(window.captureEvents){
+bq. 				window.releaseEvents(Event.MOUSEMOVE|Event.MOUSEUP); 
+bq. 			}else{ 
+bq. 				obj.releaseCapture();
+bq. 			} 		
+bq. 		});
+bq. 		
+bq. 	}
+bq. };
