@@ -1,6 +1,7 @@
 Welcome to the lomox wiki!
 
 
+
 配置config.ini
 =============================
 
@@ -27,6 +28,7 @@ mainframe 启动 第一个窗口 是否有边框1为有，0为没
 maintop 窗口是否置顶
 
 childframe 子窗口是否有 边框
+
 
 
 
@@ -61,6 +63,7 @@ LomoX全局根对象:
   LomoX.net
 
   LomoX.res
+
 
 
 封装例子
