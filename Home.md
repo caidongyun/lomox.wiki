@@ -72,3 +72,4 @@ LomoX全局根对象:
 配套工具
 ========================
 [工具相关](https://github.com/caidongyun/lomox/tree/master/tool)
+[资源打包工具](https://github.com/caidongyun/lomox/tree/master/tool/Resources)
