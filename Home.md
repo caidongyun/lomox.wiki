@@ -65,7 +65,8 @@ LomoX全局根对象:
 
 封装例子
 ======================
-/*!
+
+`/*!
 	LxExt.Dialog
 	对话框类
 */
@@ -460,4 +461,4 @@ LxExt.Dialog.borderDrag=function(objBody,obj,size){
 		});
 		
 	}
-};
+};`
